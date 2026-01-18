@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <meta name="description" content="Family Roulette - A fun spinning wheel game for family activities and challenges">
+  <meta name="theme-color" content="#0f0c29">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>🎡 Family Roulette</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header - Floating minimal -->
+    <header class="app-header">
+      <h1 class="app-title">🎡 Family Roulette</h1>
+    </header>
+
+    <!-- Fullscreen Wheel Section -->
+    <section class="wheel-section">
+      <div class="wheel-container">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" class="wheel-canvas" width="600" height="600"></canvas>
+        <button id="spinBtn" class="wheel-center">SPIN</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Options Toggle Button -->
+  <button id="optionsToggleBtn" class="options-toggle-btn" title="Edit Options">
+    ⚙️
+  </button>
+
+  <!-- Options Sidebar Overlay -->
+  <div id="optionsOverlay" class="options-overlay"></div>
+
+  <!-- Options Sidebar -->
+  <aside id="optionsSidebar" class="options-sidebar">
+    <div class="sidebar-header">
+      <h2 class="sidebar-title">
+        <span>✏️</span>
+        <span>Wheel Options</span>
+      </h2>
+      <button id="closeSidebarBtn" class="close-sidebar-btn">✕</button>
+    </div>
+
+    <div class="sidebar-content">
+      <!-- Add Option Form -->
+      <form id="addOptionForm" class="add-option-form">
+        <input type="text" id="optionInput" class="option-input" placeholder="Enter an option..." maxlength="50"
+          autocomplete="off">
+        <div class="form-row">
+          <div class="sentiment-toggle">
+            <button type="button" class="sentiment-btn positive active" data-sentiment="positive"
+              title="Positive/Reward">😊</button>
+            <button type="button" class="sentiment-btn negative" data-sentiment="negative"
+              title="Negative/Challenge">😈</button>
+          </div>
+          <button type="submit" class="add-btn">Add</button>
+        </div>
+      </form>
+
+      <!-- Options List -->
+      <div id="optionsList" class="options-list">
+        <!-- Options will be rendered here -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- Result Modal -->
+  <div id="resultOverlay" class="result-overlay">
+    <div class="result-card">
+      <div id="resultIcon" class="result-icon">🎉</div>
+      <div id="resultText" class="result-text">Do 10 push-ups!</div>
+      <div id="resultSentiment" class="result-sentiment positive">Reward!</div>
+      <button id="closeResultBtn" class="close-result-btn">Got it! 👍</button>
+    </div>
+  </div>
+
+  <!-- Audio Toggle -->
+  <button id="audioToggle" class="audio-toggle" title="Toggle Sound">
+    🔊
+  </button>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
